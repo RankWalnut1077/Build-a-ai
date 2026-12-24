@@ -71,6 +71,22 @@ The current visuals use procedural primitive meshes as temporary development art
 
 Do not advertise or upload this prototype as a finished Steam game. See [Docs/STEAM-RELEASE.md](Docs/STEAM-RELEASE.md) for the remaining release gates.
 
+## Local Windows/Linux build
+
+The Unity Editor build menu is available after the project compiles:
+
+1. Open the nested `Build-a-ai/` folder in Unity Hub with Unity 6.
+2. Wait until the editor finishes importing packages and compiling scripts.
+3. In Unity, select **Build a Ai > Build Windows + Linux**.
+4. The outputs are written to `Builds/Steam/Windows/` and `Builds/Steam/Linux/`.
+5. Test each build on its target operating system before any release.
+
+The menu script is `Build-a-ai/Assets/Editor/BuildAAiBuildPipeline.cs`. It builds the currently configured prototype scene; it does not certify the game as release-ready or upload it to Steam.
+
+## Release status
+
+A successful Unity build is not the same as a finished commercial game. The current repository is still a prototype. Steamworks integration, multiplayer, final art/audio, complete gameplay systems, automated tests, and Windows/Linux runtime verification remain release blockers. Steam publishing also requires the owner's Steamworks partner account, app configuration, store assets, and SteamPipe credentials; those cannot be created or supplied by this repository.
+
 ## Development
 
 Use small commits with clear messages. Do not commit Unity's generated `Library/`, `Temp/`, `Logs/` or local build output.
