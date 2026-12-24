@@ -36,6 +36,8 @@ The current visuals use procedural primitive meshes as temporary development art
 5. Press Play. The bootstrap creates the prototype menu and starting world at runtime.
 
 ## Controls
+See [Docs/CONTROLS-AND-COLLISIONS.md](Docs/CONTROLS-AND-COLLISIONS.md) for the full keyboard layout and the required hitbox/collider rules. Some listed bindings are planned and are not implemented yet.
+
 
 - WASD: move
 - Mouse: look around
