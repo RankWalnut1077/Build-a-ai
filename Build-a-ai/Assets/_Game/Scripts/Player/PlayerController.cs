@@ -78,6 +78,11 @@ namespace BuildAAi.Player
             characterController.Move(velocity * Time.deltaTime);
         }
 
+        public void ConfigureCameraPivot(Transform pivot)
+        {
+            cameraPivot = pivot;
+        }
+
         public void SetCursorCaptured(bool captured)
         {
             cursorCaptured = captured;
