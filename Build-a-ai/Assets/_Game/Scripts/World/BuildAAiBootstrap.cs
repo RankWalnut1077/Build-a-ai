@@ -181,6 +181,7 @@ namespace BuildAAi.World
             var renderer = island.AddComponent<MeshRenderer>();
             renderer.sharedMaterial = CreateMaterial(new Color(0.24f, 0.43f, 0.27f));
             island.AddComponent<MeshCollider>().sharedMesh = mesh;
+            island.AddComponent<TerrainSculptor>();
         }
 
         private static void CreateWater()
