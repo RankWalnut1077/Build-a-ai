@@ -104,6 +104,8 @@ namespace BuildAAi.World
             CreateIsland();
             CreateWater();
             CreatePlayer();
+            CreateResourceNodes();
+            gameObject.AddComponent<GameLoop>();
         }
 
         private static void CreateLighting()
@@ -184,7 +186,7 @@ namespace BuildAAi.World
         private static void CreateWater()
         {
             var water = GameObject.CreatePrimitive(PrimitiveType.Plane);
-            water.name = "Ocean";
+            water.name = "Water";
             water.transform.position = new Vector3(0f, -2.5f, 0f);
             water.transform.localScale = new Vector3(30f, 1f, 30f);
             var renderer = water.GetComponent<Renderer>();
@@ -215,6 +217,56 @@ namespace BuildAAi.World
 
             var playerController = player.AddComponent<PlayerController>();
             playerController.ConfigureCameraPivot(pivot.transform);
+        }
+
+
+        private static void CreateResourceNodes()
+        {
+            var random = new System.Random(1077);
+            for (int i = 0; i < 42; i++)
+            {
+                float x = (float)(random.NextDouble() * 150.0 - 75.0);
+                float z = (float)(random.NextDouble() * 150.0 - 75.0);
+                if (Mathf.Abs(x) < 12f && Mathf.Abs(z) < 12f) continue;
+                if (Physics.Raycast(new Vector3(x, 70f, z), Vector3.down, out RaycastHit hit, 100f))
+                {
+                    if (hit.point.y < 0f) continue;
+                    var tree = new GameObject("Oak tree - wood");
+                    tree.transform.position = hit.point;
+                    var trunk = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                    trunk.name = "Trunk";
+                    trunk.transform.SetParent(tree.transform, false);
+                    trunk.transform.localPosition = new Vector3(0f, 1.15f, 0f);
+                    trunk.transform.localScale = new Vector3(0.28f, 1.15f, 0.28f);
+                    trunk.GetComponent<Renderer>().sharedMaterial = CreateMaterial(new Color(0.28f, 0.16f, 0.09f));
+                    var leaves = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                    leaves.name = "Canopy";
+                    leaves.transform.SetParent(tree.transform, false);
+                    leaves.transform.localPosition = new Vector3(0f, 3f, 0f);
+                    leaves.transform.localScale = new Vector3(2.4f, 2.8f, 2.4f);
+                    leaves.GetComponent<Renderer>().sharedMaterial = CreateMaterial(new Color(0.16f, 0.38f, 0.2f));
+                    tree.AddComponent<ResourceNode>().Configure(ResourceKind.Wood, 5, 300f);
+                }
+            }
+
+            for (int i = 0; i < 28; i++)
+            {
+                float x = (float)(random.NextDouble() * 145.0 - 72.5);
+                float z = (float)(random.NextDouble() * 145.0 - 72.5);
+                if (Physics.Raycast(new Vector3(x, 70f, z), Vector3.down, out RaycastHit hit, 100f))
+                {
+                    if (hit.point.y < 0f) continue;
+                    var rock = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                    rock.name = i % 4 == 0 ? "Iron ore" : i % 5 == 0 ? "Copper ore" : "Stone";
+                    rock.transform.position = hit.point + Vector3.up * 0.55f;
+                    rock.transform.localScale = new Vector3(1.2f, 0.8f, 1f);
+                    var renderer = rock.GetComponent<Renderer>();
+                    ResourceKind kind = i % 4 == 0 ? ResourceKind.Iron : i % 5 == 0 ? ResourceKind.Copper : ResourceKind.Stone;
+                    Color color = kind == ResourceKind.Iron ? new Color(0.38f,0.4f,0.43f) : kind == ResourceKind.Copper ? new Color(0.62f,0.3f,0.16f) : new Color(0.34f,0.36f,0.38f);
+                    renderer.sharedMaterial = CreateMaterial(color);
+                    rock.AddComponent<ResourceNode>().Configure(kind, 4, 600f);
+                }
+            }
         }
 
         private static Material CreateMaterial(Color color)
