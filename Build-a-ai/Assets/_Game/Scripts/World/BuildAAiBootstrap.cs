@@ -214,9 +214,7 @@ namespace BuildAAi.World
             cameraObject.AddComponent<AudioListener>();
 
             var playerController = player.AddComponent<PlayerController>();
-            var serialized = new SerializedObject(playerController);
-            serialized.FindProperty("cameraPivot").objectReferenceValue = pivot.transform;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
+            playerController.ConfigureCameraPivot(pivot.transform);
         }
 
         private static Material CreateMaterial(Color color)
