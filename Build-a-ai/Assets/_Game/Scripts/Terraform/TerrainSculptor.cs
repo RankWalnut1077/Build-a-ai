@@ -36,8 +36,8 @@ namespace BuildAAi.World
         {
             if (!unlocked) return;
             if (Input.GetKeyDown(KeyCode.R)) mode = (mode + 1) % 4;
-            if (Input.GetKeyDown(KeyCode.Q)) radius = Mathf.Max(2f, radius - 1f);
-            if (Input.GetKeyDown(KeyCode.E)) radius = Mathf.Min(10f, radius + 1f);
+            if (Input.GetKeyDown(KeyCode.Minus)) radius = Mathf.Max(2f, radius - 1f);
+            if (Input.GetKeyDown(KeyCode.Equals)) radius = Mathf.Min(10f, radius + 1f);
             if (Input.GetMouseButton(0) && Camera.main != null &&
                 Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out RaycastHit hit, 30f) &&
                 hit.collider == meshCollider)
