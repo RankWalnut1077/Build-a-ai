@@ -1,23 +1,25 @@
-# Build a Ai — Balancing
+# Prototype Balancing
 
-## Milestone 1 baseline
+Values below are first-pass prototype values and require playtesting.
 
-The first prototype intentionally has no economy or production loop yet. These are starting targets for later implementation, not final values.
+| Feature | Cost / value |
+|---|---:|
+| Tree harvest | 5 wood per tree |
+| Rock harvest | 4 stone / iron / copper |
+| Tree respawn | 5 minutes |
+| Ore and stone respawn | 10 minutes |
+| Workbench | 12 wood + 6 stone |
+| Starter house | 30 wood + 15 stone |
+| Server rack | 8 wood + 4 iron + 2 copper |
+| Server reward | 20 credits on placement |
+| Water tank build | 5 iron + 5 wood |
+| Terraform tool | 30 iron + 20 copper + 10 silicon + 500 credits |
+| Terraform radius | 2–10 metres |
+| Terraform vertical limit | ±5 metres from original mesh |
+| Cooling loop | 10% of open-loop water use |
 
-| System | Initial target | Design reason |
-|---|---:|---|
-| Starting build area | 50 × 50 m | Gives room for a first base without overwhelming new players |
-| First world | Approx. 600 × 600 m | Compact exploration with varied terrain |
-| Day cycle | 20 minutes | 10 min day, 5 min evening, 5 min night |
-| Co-op | 1–4 players | Small groups are easier to host and synchronize |
-| First tutorial | 10–15 minutes | Optional and easy to skip |
-| Water cooling | 1 L/min per active server | Clear scaling pressure; to be tested |
-| Closed-loop water loss | 10% per hour | Rewards infrastructure without constant micromanagement |
+## Prototype notes
 
-## Balancing principles
-
-- Never make basic exploration dependent on hunger or thirst timers.
-- Give players a useful first upgrade quickly, then gradually introduce automation.
-- Keep resource costs readable and show the expected running costs before placement.
-- Prefer deterministic simulation ticks and events over expensive per-object polling.
-- Validate all rates with playtests before treating them as final.
+- The current server economy is intentionally simple and does not yet model a full electrical grid, server temperature or AI-training throughput.
+- The current rain collector is a one-time refill prototype, not a weather simulation.
+- Costs and yields must be rebalanced after playtests.
