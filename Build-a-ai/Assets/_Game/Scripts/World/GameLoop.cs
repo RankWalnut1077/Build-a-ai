@@ -43,6 +43,8 @@ namespace BuildAAi.World
             player = FindFirstObjectByType<PlayerController>();
             buildRoot = new GameObject("Player Buildings").transform;
             Load();
+            hasBench = data.hasBench;
+            hasHouse = data.hasHouse;
             if (data.hasBench) CreateBuilding("Werkbank", new Vector3(3f, 0.8f, 3f), new Color(0.48f, 0.27f, 0.13f));
             if (data.hasHouse) CreateBuilding("Starterhaus", new Vector3(-5f, 1.5f, 4f), new Color(0.62f, 0.39f, 0.22f));
             for (int i = 1; i <= data.servers; i++) CreateBuilding("KI-Server " + i, new Vector3(3f + i * 1.3f, 1.2f, 5f), new Color(0.12f, 0.55f, 0.72f));
