@@ -15,6 +15,8 @@ namespace BuildAAi.World
         public float water = 100f;
         public float gameMinutes;
         public Vector3 playerPosition;
+        public float[] terrainHeights;
+        public bool terraformUnlocked;
     }
 
     /// <summary>First complete gameplay loop: gather, craft, build, power, cool and save.</summary>
@@ -30,6 +32,7 @@ namespace BuildAAi.World
         private GUIStyle heading, normal, small, button;
         private Light sun;
         private Transform buildRoot;
+        private TerrainSculptor terrain;
 
         private string SavePath => Path.Combine(Application.persistentDataPath, "build-a-ai-world.json");
 
@@ -40,6 +43,12 @@ namespace BuildAAi.World
             Load();
             if (data.playerPosition != Vector3.zero && player != null)
                 player.transform.position = data.playerPosition;
+            terrain = FindFirstObjectByType<TerrainSculptor>();
+            if (terrain != null)
+            {
+                terrain.ImportHeights(data.terrainHeights);
+                if (data.terraformUnlocked) terrain.Unlock();
+            }
             sun = FindFirstObjectByType<Light>();
             if (sun == null)
             {
@@ -139,6 +148,7 @@ namespace BuildAAi.World
             { SetNotice("Server-Rack: 8 Holz, 4 Eisen, 2 Kupfer benoetigt."); return; }
             data.wood -= 8; data.iron -= 4; data.copper -= 2;
             data.servers++; data.money += 20;
+            data.level = Mathf.Max(data.level, 2);
             CreateBuilding("KI-Server " + data.servers, new Vector3(3f + data.servers * 1.3f, 1.2f, 5f), new Color(0.12f, 0.55f, 0.72f));
             SetNotice("KI-Server gebaut! Einnahmen +20 Euro.");
         }
@@ -185,7 +195,10 @@ namespace BuildAAi.World
             if (data.iron < 30 || data.copper < 20 || data.silicon < 10 || data.money < 500)
             { SetNotice("Terraform-Tool: 30 Eisen, 20 Kupfer, 10 Silizium und 500 Euro benoetigt."); return; }
             data.iron -= 30; data.copper -= 20; data.silicon -= 10; data.money -= 500;
-            SetNotice("Terraform-Tool freigeschaltet. Terraforming-Modul folgt im naechsten Ausbau.");
+            terrain = FindFirstObjectByType<TerrainSculptor>();
+            if (terrain != null) terrain.Unlock();
+            data.terraformUnlocked = true;
+            SetNotice("Terraform-Tool aktiv! Linksklick halten, R wechselt den Modus.");
         }
 
         private void CreateBuilding(string label, Vector3 position, Color color)
@@ -215,6 +228,7 @@ namespace BuildAAi.World
         private void Save()
         {
             if (player != null) data.playerPosition = player.transform.position;
+            if (terrain != null) data.terrainHeights = terrain.ExportHeights();
             try { File.WriteAllText(SavePath, JsonUtility.ToJson(data, true)); }
             catch (Exception exception) { Debug.LogWarning("Build a Ai save failed: " + exception.Message); }
         }
@@ -269,7 +283,9 @@ namespace BuildAAi.World
             GUI.Label(new Rect(x + 12, 104, 250, 22), "H  Starterhaus", normal);
             GUI.Label(new Rect(x + 12, 128, 250, 22), "T  Wassertank", normal);
             GUI.Label(new Rect(x + 12, 152, 250, 22), "P  Regen-Sammler", normal);
-            GUI.Label(new Rect(x + 12, 176, 250, 22), "C  Kuehlkreislauf | F5 Speichern", small);
+            GUI.Label(new Rect(x + 12, 176, 250, 22), "C Kreislauf | F5 Speichern", small);
+            if (data.terraformUnlocked)
+                GUI.Box(new Rect(x, 242, 270, 74), "TERRAFORM: Linksklick halten\nR Modus | - / + Radius");
 
             if (Time.time < noticeUntil)
             {
