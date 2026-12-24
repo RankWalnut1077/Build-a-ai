@@ -17,6 +17,8 @@ namespace BuildAAi.World
         public Vector3 playerPosition;
         public float[] terrainHeights;
         public bool terraformUnlocked;
+        public bool hasBench, hasHouse, closedLoop;
+        public int waterTanks, rainCollectors;
     }
 
     /// <summary>First complete gameplay loop: gather, craft, build, power, cool and save.</summary>
@@ -41,6 +43,12 @@ namespace BuildAAi.World
             player = FindFirstObjectByType<PlayerController>();
             buildRoot = new GameObject("Player Buildings").transform;
             Load();
+            if (data.hasBench) CreateBuilding("Werkbank", new Vector3(3f, 0.8f, 3f), new Color(0.48f, 0.27f, 0.13f));
+            if (data.hasHouse) CreateBuilding("Starterhaus", new Vector3(-5f, 1.5f, 4f), new Color(0.62f, 0.39f, 0.22f));
+            for (int i = 1; i <= data.servers; i++) CreateBuilding("KI-Server " + i, new Vector3(3f + i * 1.3f, 1.2f, 5f), new Color(0.12f, 0.55f, 0.72f));
+            for (int i = 0; i < data.waterTanks; i++) CreateBuilding("Wassertank", new Vector3(-3f + i * 2f, 1.1f, 6f), new Color(0.1f, 0.48f, 0.72f));
+            for (int i = 0; i < data.rainCollectors; i++) CreateBuilding("Regen-Sammler", new Vector3(-1f + i * 2f, 1f, 7f), new Color(0.2f, 0.65f, 0.78f));
+            closedLoop = data.closedLoop;
             if (data.playerPosition != Vector3.zero && player != null)
                 player.transform.position = data.playerPosition;
             terrain = FindFirstObjectByType<TerrainSculptor>();
@@ -139,7 +147,7 @@ namespace BuildAAi.World
             if (!hasBench)
             {
                 if (data.wood < 12 || data.stone < 6) { SetNotice("Werkbank: 12 Holz + 6 Stein benoetigt."); return; }
-                data.wood -= 12; data.stone -= 6; hasBench = true;
+                data.wood -= 12; data.stone -= 6; hasBench = true; data.hasBench = true;
                 CreateBuilding("Werkbank", new Vector3(3f, 0.8f, 3f), new Color(0.48f, 0.27f, 0.13f));
                 SetNotice("Werkbank gebaut! B baut jetzt Server.");
                 return;
@@ -157,7 +165,7 @@ namespace BuildAAi.World
         {
             if (hasHouse) { SetNotice("Du hast bereits ein Starterhaus."); return; }
             if (data.wood < 30 || data.stone < 15) { SetNotice("Haus: 30 Holz + 15 Stein benoetigt."); return; }
-            data.wood -= 30; data.stone -= 15; hasHouse = true;
+            data.wood -= 30; data.stone -= 15; hasHouse = true; data.hasHouse = true;
             CreateBuilding("Starterhaus", new Vector3(-5f, 1.5f, 4f), new Color(0.62f, 0.39f, 0.22f));
             SetNotice("Haus gebaut! Terraform-Tool jetzt freischaltbar.");
         }
@@ -165,7 +173,7 @@ namespace BuildAAi.World
         private void BuildWaterTank()
         {
             if (data.iron < 5 || data.wood < 5) { SetNotice("Wassertank: 5 Eisen + 5 Holz benoetigt."); return; }
-            data.iron -= 5; data.wood -= 5;
+            data.iron -= 5; data.wood -= 5; data.waterTanks++;
             data.water = Mathf.Min(500f, data.water + 150f);
             CreateBuilding("Wassertank", new Vector3(-3f, 1.1f, 6f), new Color(0.1f, 0.48f, 0.72f));
             SetNotice("Wassertank gebaut: +150 L Speicherkapazitaet.");
@@ -174,7 +182,7 @@ namespace BuildAAi.World
         private void BuildRainCollector()
         {
             if (data.wood < 10 || data.iron < 2) { SetNotice("Regen-Sammler: 10 Holz + 2 Eisen benoetigt."); return; }
-            data.wood -= 10; data.iron -= 2;
+            data.wood -= 10; data.iron -= 2; data.rainCollectors++;
             data.water = Mathf.Min(500f, data.water + 50f);
             CreateBuilding("Regen-Sammler", new Vector3(-1f, 1f, 7f), new Color(0.2f, 0.65f, 0.78f));
             SetNotice("Regen-Sammler gebaut! +50 L Wasser.");
@@ -186,6 +194,7 @@ namespace BuildAAi.World
             { SetNotice("Kreislauf: 10 Eisen + 8 Kupfer benoetigt."); return; }
             if (!closedLoop) { data.iron -= 10; data.copper -= 8; }
             closedLoop = !closedLoop;
+            data.closedLoop = closedLoop;
             SetNotice(closedLoop ? "Geschlossener Kuehlkreislauf aktiv: 90% weniger Wasserverbrauch." : "Kuehlkreislauf deaktiviert.");
         }
 
