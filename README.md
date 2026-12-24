@@ -1,45 +1,75 @@
 # Build a Ai
 
-**Build a Ai** is a 3D automation, exploration and AI-factory tycoon in development with Unity 6 and URP.
+**Build a Ai** is a first-person island-building and AI-factory game prototype made with Unity 6.
 
 Repository: https://github.com/RankWalnut1077/Build-a-ai
 
-## Current development status
+## Current playable prototype
 
-This repository is being built in small, testable milestones. The first milestone establishes the Unity project structure and a playable procedural-world foundation. It is **not yet a finished game or a Steam-ready release**. Multiplayer, save compatibility, Steamworks, content, audio, art polish and release validation will be added and tested in later milestones.
+The project currently contains an early playable vertical slice, not a finished Steam release:
+
+- Runtime-generated island mesh, ocean, warm directional lighting and resource scenery.
+- First-person WASD movement, mouse look and jumping.
+- Harvestable trees and rocks with timed respawns.
+- Basic resource inventory (wood, stone, iron and copper).
+- Build a workbench, starter house, server racks, water tank and rain collector.
+- Basic server count, money and water-use simulation.
+- Toggleable closed-loop cooling.
+- Bounded terrain sculpting after crafting the Terraform tool.
+- Local JSON save with periodic save, quit save, player position and terrain heights.
+
+The current visuals use procedural primitive meshes as temporary development art. They are not final custom models, animation or production-quality environment assets.
 
 ## Requirements
 
 - Unity Hub
-- Unity 6 (6000.0 LTS) with the Universal Render Pipeline package
+- Unity 6.0 (project version 6000.0.38f1) or a compatible later Unity 6 release
 - Windows or Linux editor installation
+- Universal Render Pipeline package (declared in Packages/manifest.json)
 
 ## Open the project
 
 1. Clone this repository.
 2. In Unity Hub choose **Add > Add project from disk**.
 3. Select the nested `Build-a-ai/` folder (not the repository root).
-4. Open it with Unity 6.
-5. If Unity asks to import or resolve packages, allow it to finish.
-6. Open the project and press Play. The initial prototype creates its starting scene at runtime.
+4. Open it with Unity 6 and allow package import to finish.
+5. Press Play. The bootstrap creates the prototype menu and starting world at runtime.
 
-## Controls (initial prototype)
+## Controls
 
 - WASD: move
 - Mouse: look around
 - Space: jump
-- Escape: release / recapture the mouse cursor
+- E: gather a resource when aiming at a tree or rock; collect water when aiming at the ocean
+- B: build the workbench, then build server racks
+- H: build the starter house
+- T: build a water tank
+- P: build a rain collector (prototype currently grants a one-time water refill)
+- C: buy/toggle the closed-loop cooling upgrade
+- F: craft the Terraform tool once the requirements are met
+- Terraform: hold left mouse while aiming at terrain; R changes mode; - / + changes radius
+- F5: save
+- Escape: release mouse / save
 
 ## Project layout
 
-- `Build-a-ai/Assets/_Game/Scripts`: game code
-- `Build-a-ai/Assets/_Game/Scenes`: Unity scenes (added in a later milestone)
-- `Build-a-ai/Assets/_Game/Materials`: visual materials
-- `Docs/`: balancing and release documentation
+- `Build-a-ai/Assets/_Game/Scripts/Player`: first-person controller
+- `Build-a-ai/Assets/_Game/Scripts/World`: bootstrap, resources and gameplay loop
+- `Build-a-ai/Assets/_Game/Scripts/Terraform`: terrain sculpting
+- `Build-a-ai/Assets/_Game/Scenes`: Unity scenes
+- `Build-a-ai/Packages`: Unity package manifest
+- `Docs/`: balancing, changelog and Steam release checklist
 
-## Build status
+## Known limitations / not implemented yet
 
-Windows and Linux builds are not configured or validated yet. Once the game loop and scenes are stable, follow [Docs/STEAM-RELEASE.md](Docs/STEAM-RELEASE.md) to prepare platform builds and Steamworks integration.
+- Steamworks, achievements, Steam Cloud and Steam invitations are not integrated.
+- Multiplayer and voice chat are not implemented.
+- The current save is a local single-slot prototype save; built structures and full world state are not yet reconstructed on load.
+- Water/rain, power distribution, AI training, advertising and full economy are not yet complete simulation systems.
+- Tutorial, world selection, three save slots, map markers, swimming, climbing, advanced biomes, weather, audio and final art are not yet implemented.
+- Windows/Linux player builds have not been generated or tested.
+
+Do not advertise or upload this prototype as a finished Steam game. See [Docs/STEAM-RELEASE.md](Docs/STEAM-RELEASE.md) for the remaining release gates.
 
 ## Development
 
