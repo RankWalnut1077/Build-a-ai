@@ -1,0 +1,47 @@
+name: Windows Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "Build-a-ai/**"
+      - ".github/workflows/windows-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Build Windows x86_64
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build with Unity 6
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: Build-a-ai
+          unityVersion: 6000.0.38f1
+          targetPlatform: StandaloneWindows64
+          buildMethod: BuildAAi.Editor.BuildAAiBuildPipeline.BuildWindows
+          allowDirtyBuild: true
+
+      - name: Package Windows player
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "Build-a-ai/Builds/Steam/Windows/Build a Ai.exe"
+          cd "Build-a-ai/Builds/Steam"
+          zip -r "../../../Build-a-Ai-Windows.zip" Windows
+
+      - name: Upload downloadable game
+        uses: actions/upload-artifact@v4
+        with:
+          name: Build-a-Ai-Windows
+          path: Build-a-Ai-Windows.zip
+          if-no-files-found: error
+          retention-days: 30
