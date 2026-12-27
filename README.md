@@ -73,6 +73,10 @@ See [Docs/CONTROLS-AND-COLLISIONS.md](Docs/CONTROLS-AND-COLLISIONS.md) for the f
 
 Do not advertise or upload this prototype as a finished Steam game. See [Docs/STEAM-RELEASE.md](Docs/STEAM-RELEASE.md) for the remaining release gates.
 
+## Windows build for friends
+
+See [Docs/WINDOWS-DOWNLOAD.md](Docs/WINDOWS-DOWNLOAD.md) for the automated Windows build, download, ZIP packaging and startup instructions. The GitHub Actions workflow requires the repository owner's Unity license secret `UNITY_LICENSE`; no build binary exists until the workflow completes successfully.
+
 ## Local Windows/Linux build
 
 The Unity Editor build menu is available after the project compiles:
