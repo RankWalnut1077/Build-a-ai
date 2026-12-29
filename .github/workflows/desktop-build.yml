@@ -35,6 +35,11 @@ jobs:
           set -euo pipefail
           test -f "Build-a-ai/Builds/Steam/Windows/Build a Ai.exe"
           cd "Build-a-ai/Builds/Steam"
+          cat > "Windows/Start-Build-a-Ai.bat" <<'EOF'
+          @echo off
+          cd /d "%~dp0"
+          start "" "Build a Ai.exe"
+          EOF
           zip -r "../../../Build-a-Ai-Windows.zip" Windows
 
       - name: Upload Windows build
@@ -43,7 +48,7 @@ jobs:
           name: Build-a-Ai-Windows
           path: Build-a-Ai-Windows.zip
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
 
   build-linux:
     name: Build Linux x86_64
