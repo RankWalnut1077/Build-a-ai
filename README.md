@@ -1,3 +1,8 @@
+## Entwicklungsstatus
+
+- Neue Grundlagen für lokale Saves, Achievement-Fortschritt, plattformneutrale Multiplayer-Verträge und datengetriebene Rezepte: [Implementierungsstand](Docs/IMPLEMENTATION-STATUS.md).
+- Diese Grundlagen ersetzen noch keine Steam-Lobby-/Netcode-/Cloud-Anbindung und sind noch nicht als vollständiger Release getestet.
+
 # Build a Ai
 
 **Build a Ai** is a first-person island-building and AI-factory game prototype made with Unity 6.
