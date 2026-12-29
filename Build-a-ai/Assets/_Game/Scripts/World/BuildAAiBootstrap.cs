@@ -1,5 +1,6 @@
 using UnityEngine;
 using BuildAAi.Player;
+using BuildAAi.AI;
 
 namespace BuildAAi.World
 {
@@ -19,6 +20,7 @@ namespace BuildAAi.World
         {
             if (FindFirstObjectByType<BuildAAiBootstrap>() != null) return;
             var root = new GameObject("Build a Ai - Runtime Bootstrap");
+            root.AddComponent<BuildAAiAchievementService>();
             root.AddComponent<BuildAAiBootstrap>();
         }
 
