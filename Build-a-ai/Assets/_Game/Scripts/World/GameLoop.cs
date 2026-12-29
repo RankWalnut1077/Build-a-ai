@@ -2,6 +2,8 @@ using System;
 using System.IO;
 using UnityEngine;
 using BuildAAi.Player;
+using BuildAAi.Save;
+using BuildAAi.AI;
 
 namespace BuildAAi.World
 {
@@ -36,7 +38,7 @@ namespace BuildAAi.World
         private Transform buildRoot;
         private TerrainSculptor terrain;
 
-        private string SavePath => Path.Combine(Application.persistentDataPath, "build-a-ai-world.json");
+        private const string SaveSlot = "world-01";
 
         private void Start()
         {
@@ -119,7 +121,7 @@ namespace BuildAAi.World
                 {
                     int gained = node.Harvest(1);
                     AddResource(node.Resource, gained);
-                    if (gained > 0) SetNotice("+" + gained + " " + ResourceName(node.Resource));
+                    if (gained > 0) { SetNotice("+" + gained + " " + ResourceName(node.Resource)); BuildAAiAchievementService.Instance?.Unlock("FIRST_RESOURCE"); }
                     return;
                 }
                 if (hit.collider.name.Contains("Water"))
@@ -152,6 +154,7 @@ namespace BuildAAi.World
                 data.wood -= 12; data.stone -= 6; hasBench = true; data.hasBench = true;
                 CreateBuilding("Werkbank", new Vector3(3f, 0.8f, 3f), new Color(0.48f, 0.27f, 0.13f));
                 SetNotice("Werkbank gebaut! B baut jetzt Server.");
+                BuildAAiAchievementService.Instance?.Unlock("FIRST_WORKBENCH");
                 return;
             }
             if (data.wood < 8 || data.iron < 4 || data.copper < 2)
@@ -161,6 +164,7 @@ namespace BuildAAi.World
             data.level = Mathf.Max(data.level, 2);
             CreateBuilding("KI-Server " + data.servers, new Vector3(3f + data.servers * 1.3f, 1.2f, 5f), new Color(0.12f, 0.55f, 0.72f));
             SetNotice("KI-Server gebaut! Einnahmen +20 Euro.");
+            BuildAAiAchievementService.Instance?.Unlock("FIRST_SERVER");
         }
 
         private void BuildHouse()
@@ -170,6 +174,7 @@ namespace BuildAAi.World
             data.wood -= 30; data.stone -= 15; hasHouse = true; data.hasHouse = true;
             CreateBuilding("Starterhaus", new Vector3(-5f, 1.5f, 4f), new Color(0.62f, 0.39f, 0.22f));
             SetNotice("Haus gebaut! Terraform-Tool jetzt freischaltbar.");
+            BuildAAiAchievementService.Instance?.Unlock("FIRST_HOUSE");
         }
 
         private void BuildWaterTank()
@@ -210,6 +215,7 @@ namespace BuildAAi.World
             if (terrain != null) terrain.Unlock();
             data.terraformUnlocked = true;
             SetNotice("Terraform-Tool aktiv! Linksklick halten, R wechselt den Modus.");
+            BuildAAiAchievementService.Instance?.Unlock("FIRST_TERRAFORM");
         }
 
         private void CreateBuilding(string label, Vector3 position, Color color)
@@ -240,18 +246,36 @@ namespace BuildAAi.World
         {
             if (player != null) data.playerPosition = player.transform.position;
             if (terrain != null) data.terrainHeights = terrain.ExportHeights();
-            try { File.WriteAllText(SavePath, JsonUtility.ToJson(data, true)); }
-            catch (Exception exception) { Debug.LogWarning("Build a Ai save failed: " + exception.Message); }
+            if (!BuildAAiSaveService.Write(SaveSlot, data, out string error))
+                Debug.LogWarning("Build a Ai save failed: " + error);
         }
 
         private void Load()
         {
+            if (BuildAAiSaveService.TryRead(SaveSlot, out WorldSaveData saved, out string error))
+            {
+                data = saved ?? new WorldSaveData();
+                return;
+            }
+
+            // One-time migration from the prototype's original flat JSON save.
+            string legacyPath = Path.Combine(Application.persistentDataPath, "build-a-ai-world.json");
             try
             {
-                if (File.Exists(SavePath))
-                    data = JsonUtility.FromJson<WorldSaveData>(File.ReadAllText(SavePath)) ?? new WorldSaveData();
+                if (File.Exists(legacyPath))
+                {
+                    data = JsonUtility.FromJson<WorldSaveData>(File.ReadAllText(legacyPath)) ?? new WorldSaveData();
+                    BuildAAiSaveService.Write(SaveSlot, data, out _);
+                    File.Move(legacyPath, legacyPath + ".migrated");
+                }
+                else if (!string.IsNullOrEmpty(error))
+                    Debug.LogWarning("Build a Ai save could not be loaded: " + error);
             }
-            catch (Exception exception) { Debug.LogWarning("Build a Ai load failed: " + exception.Message); data = new WorldSaveData(); }
+            catch (Exception exception)
+            {
+                Debug.LogWarning("Build a Ai legacy save migration failed: " + exception.Message);
+                data = new WorldSaveData();
+            }
         }
 
         private void OnApplicationQuit() => Save();
