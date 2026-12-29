@@ -3,6 +3,9 @@
 Diese Datei trennt vorhandenen Code von Funktionen, die erst nach Einbindung externer SDKs und Tests als fertig gelten dürfen.
 
 ## In diesem Schritt hinzugefügt
+- `BuildAAiProjectValidator`: Unity-Menüpunkt **Build a Ai > Validate Project** und Pre-Build-Prüfung für Szene und Desktop-Einstellungen.
+- Vollständige Windows-/Linux-/Steam-Abnahmecheckliste: `Docs/WINDOWS-LINUX-STEAM-CHECKLIST.md`.
+- SteamPipe-Vorlagenerklärung: `Steam/Config/README.md`.
 
 - `BuildAAiSaveService`: versionierte JSON-Saves, getrennte Slots, temporäre Datei und Backup-Kopie.
 - `BuildAAiAchievementService`: lokale Achievement-Fortschritte, Ereignis und optionaler Steamworks.NET-Aufruf hinter Compile-Define.
