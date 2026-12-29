@@ -73,6 +73,15 @@ jobs:
           set -euo pipefail
           test -f "Build-a-ai/Builds/Steam/Linux/Build a Ai.x86_64"
           cd "Build-a-ai/Builds/Steam"
+          chmod +x "Linux/Build a Ai.x86_64"
+          cat > "Linux/Start-Build-a-Ai.sh" <<'EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          cd "$(dirname "$0")"
+          chmod +x "./Build a Ai.x86_64"
+          exec "./Build a Ai.x86_64" "$@"
+          EOF
+          chmod +x "Linux/Start-Build-a-Ai.sh"
           zip -r "../../../Build-a-Ai-Linux.zip" Linux
 
       - name: Upload Linux build
