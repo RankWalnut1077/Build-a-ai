@@ -87,6 +87,10 @@ See [Docs/WINDOWS-DOWNLOAD.md](Docs/WINDOWS-DOWNLOAD.md) for the automated Windo
 See [Docs/MANUAL-SETUP-AND-STEAMPIPE.md](Docs/MANUAL-SETUP-AND-STEAMPIPE.md) for the manual Unity installation, GitHub secrets, Windows/Linux test artifacts, Steamworks setup and SteamPipe upload steps. SteamPipe VDF templates with placeholders are in `Steam/Config/`.
 
 ## Windows + Linux builds, Steam and crossplay
+## Complete Windows/Linux/Steam release checklist
+
+See [Docs/WINDOWS-LINUX-STEAM-CHECKLIST.md](Docs/WINDOWS-LINUX-STEAM-CHECKLIST.md) for the full release acceptance checklist. In Unity, run **Build a Ai > Validate Project** before building; the validator checks the required scene, product name and basic desktop settings. It does not replace platform or Steam QA.
+
 
 See [Docs/WINDOWS-LINUX-STEAM.md](Docs/WINDOWS-LINUX-STEAM.md) for the combined GitHub Actions workflow, Unity license setup, Steam release requirements, and the remaining Windows/Linux crossplay implementation. **Crossplay and Steamworks are not implemented yet.**
 
