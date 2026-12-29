@@ -18,7 +18,7 @@ Diese Anleitung beschreibt den Windows-Build des aktuellen Unity-Prototyps. Ein 
 4. Nach erfolgreichem Lauf den Workflow-Lauf öffnen und unter **Artifacts** die Datei **Build-a-Ai-Windows** herunterladen.
 5. Die ZIP-Datei an den Freund weitergeben.
 
-Der Build-Workflow verwendet Unity 6.0.38f1 und benötigt eine gültige Unity-Lizenz als GitHub Actions Secret namens `UNITY_LICENSE`. Dieses Secret muss der Repository-Administrator in **Settings → Secrets and variables → Actions → New repository secret** eintragen. Der Lizenzinhalt bleibt geheim und gehört niemals in eine Datei oder einen Commit. Die Einrichtung der Unity-Lizenz erfolgt über die offizielle GameCI-Anleitung: https://game.ci/docs/github/activation
+Der Workflow verwendet Unity 6.0.38f1 und benötigt für eine Unity-Personal-Lizenz drei GitHub Actions Secrets: `UNITY_LICENSE` (vollständiger Inhalt der `Unity_lic.ulf`), `UNITY_EMAIL` (Unity-Konto-E-Mail) und `UNITY_PASSWORD` (Unity-Konto-Passwort). Diese trägt der Repository-Administrator einzeln unter **Settings → Secrets and variables → Actions → New repository secret** ein. Niemals Lizenzinhalt oder Zugangsdaten in den Quellcode, in Issues oder in Chat-Nachrichten schreiben. Die genaue Einrichtung und abweichende Schritte für bezahlte Lizenzen stehen in der [GameCI-Anleitung](https://game.ci/docs/github/activation/). Die kombinierte Windows-/Linux-Anleitung liegt in [WINDOWS-LINUX-STEAM.md](WINDOWS-LINUX-STEAM.md).
 
 ## So startet dein Freund das Spiel
 
