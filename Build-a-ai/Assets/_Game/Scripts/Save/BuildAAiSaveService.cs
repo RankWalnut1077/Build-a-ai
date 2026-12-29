@@ -5,11 +5,11 @@ using UnityEngine;
 namespace BuildAAi.Save
 {
     [Serializable]
-    public sealed class SaveEnvelope<T>
+    public sealed class SaveEnvelope
     {
         public int schemaVersion = 1;
         public string savedAtUtc;
-        public T payload;
+        public string payloadJson;
     }
 
     /// <summary>
@@ -36,11 +36,11 @@ namespace BuildAAi.Save
             try
             {
                 Directory.CreateDirectory(SaveDirectory);
-                var envelope = new SaveEnvelope<T>
+                var envelope = new SaveEnvelope
                 {
                     schemaVersion = CurrentSchemaVersion,
                     savedAtUtc = DateTime.UtcNow.ToString("O"),
-                    payload = payload
+                    payloadJson = JsonUtility.ToJson(payload)
                 };
                 string path = GetPath(slot);
                 string temp = path + ".tmp";
@@ -70,13 +70,13 @@ namespace BuildAAi.Save
             try
             {
                 if (!File.Exists(path)) return false;
-                var envelope = JsonUtility.FromJson<SaveEnvelope<T>>(File.ReadAllText(path));
+                var envelope = JsonUtility.FromJson<SaveEnvelope>(File.ReadAllText(path));
                 if (envelope == null || envelope.schemaVersion > CurrentSchemaVersion)
                 {
                     error = "Save version is newer than this game version.";
                     return false;
                 }
-                payload = envelope.payload;
+                payload = JsonUtility.FromJson<T>(envelope.payloadJson);
                 return true;
             }
             catch (Exception ex)
