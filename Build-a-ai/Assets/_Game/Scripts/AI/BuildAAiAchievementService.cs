@@ -81,10 +81,13 @@ namespace BuildAAi.AI
 
     public static class SteamAchievementBridge
     {
+        // Set this to true only after SteamAPI.Init() succeeds in the Steam bootstrap.
+        public static bool IsInitialized { get; set; }
+
         public static void TryUnlock(string apiName)
         {
 #if STEAMWORKS_NET
-            if (Steamworks.SteamManager.Initialized)
+            if (IsInitialized)
             {
                 Steamworks.SteamUserStats.SetAchievement(apiName);
                 Steamworks.SteamUserStats.StoreStats();
