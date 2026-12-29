@@ -77,6 +77,10 @@ Do not advertise or upload this prototype as a finished Steam game. See [Docs/ST
 
 See [Docs/WINDOWS-DOWNLOAD.md](Docs/WINDOWS-DOWNLOAD.md) for the automated Windows build, download, ZIP packaging and startup instructions. The GitHub Actions workflow requires the repository owner's Unity license secret `UNITY_LICENSE`; no build binary exists until the workflow completes successfully.
 
+## Windows + Linux builds, Steam and crossplay
+
+See [Docs/WINDOWS-LINUX-STEAM.md](Docs/WINDOWS-LINUX-STEAM.md) for the combined GitHub Actions workflow, Unity license setup, Steam release requirements, and the remaining Windows/Linux crossplay implementation. **Crossplay and Steamworks are not implemented yet.**
+
 ## Local Windows/Linux build
 
 The Unity Editor build menu is available after the project compiles:
