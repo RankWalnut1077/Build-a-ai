@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased — Core gameplay milestone
+## Unreleased — Desktop release preparation
+
+- Added a Unity pre-build validator for the required prototype scene and basic desktop player settings.
+- Added a complete Windows/Linux/Steam release acceptance checklist.
+- Added SteamPipe template usage notes and explicit separation of Windows/Linux depots.
+
 
 - Added harvestable wood, stone, iron and copper resource nodes with respawn timers.
 - Added first-pass gathering, workbench, house, server rack and water-building loop.
